@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useStudy } from '../context/StudyContext';
-import StarField from '../components/StarField';
 
 const HOURS_OPTIONS = [
   { label: 'Less than 30 minutes', value: 0.25 },
@@ -20,8 +19,8 @@ const NIGHTS_OPTIONS = [
 function FieldLabel({ children, sub }) {
   return (
     <div className="flex flex-col gap-1">
-      <span className="text-sm font-medium text-stone-200">{children}</span>
-      {sub && <span className="text-xs text-stone-500 leading-relaxed">{sub}</span>}
+      <span className="text-sm font-medium" style={{ color: '#111111' }}>{children}</span>
+      {sub && <span className="text-xs leading-relaxed" style={{ color: '#777777' }}>{sub}</span>}
     </div>
   );
 }
@@ -38,7 +37,7 @@ function RadioGroup({ options, value, onChange, accentColor = '#818cf8' }) {
             <div
               className="w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 transition-all"
               style={{
-                border: isSelected ? `1px solid ${accentColor}` : '1px solid rgba(255,255,255,0.22)',
+                border: isSelected ? `1px solid ${accentColor}` : '1px solid #bbbbbb',
                 background: isSelected ? `${accentColor}22` : 'transparent',
               }}
             >
@@ -46,7 +45,7 @@ function RadioGroup({ options, value, onChange, accentColor = '#818cf8' }) {
                 <div className="w-2 h-2 rounded-full" style={{ background: accentColor }} />
               )}
             </div>
-            <span className="text-sm text-stone-400 group-hover:text-stone-300 transition-colors">{label}</span>
+            <span className="text-sm transition-colors" style={{ color: isSelected ? '#111111' : '#555555' }}>{label}</span>
           </div>
         );
       })}
@@ -59,7 +58,8 @@ function Field({ children }) {
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="flex flex-col gap-3 pb-6 border-b border-white/6"
+      className="flex flex-col gap-3 pb-6 border-b"
+      style={{ borderColor: '#eeeeee' }}
     >
       {children}
     </motion.div>
@@ -90,7 +90,10 @@ export default function Screening() {
     setNightsValue(opt.value);
   }
 
+  const canProceed = name.trim() !== '' && status !== '' && rbpFreq !== '' && hoursLabel !== '' && nightsLabel !== null;
+
   function handleSubmit() {
+    if (!canProceed) return;
     const severityScore =
       hoursValue != null && nightsValue != null ? hoursValue * nightsValue : null;
 
@@ -111,22 +114,26 @@ export default function Screening() {
   }
 
   const inputClass =
-    'w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-stone-300 placeholder-stone-600 focus:outline-none focus:ring-1 focus:ring-indigo-500/50 transition-all';
+    'w-full rounded-xl px-4 py-3 text-sm transition-all focus:outline-none focus:ring-1 focus:ring-indigo-400/50';
+  const inputStyle = {
+    background: '#f9f9f9',
+    border: '1px solid #dddddd',
+    color: '#111111',
+  };
 
   return (
-    <div className="relative min-h-screen flex flex-col" style={{ background: '#070b14' }}>
-      <StarField />
+    <div className="relative min-h-screen flex flex-col" style={{ backgroundColor: '#ffffff', color: '#111111' }}>
 
-      <div className="relative z-10 max-w-2xl mx-auto w-full px-6 py-10 flex flex-col gap-8">
+      <div className="max-w-2xl mx-auto w-full px-6 py-10 flex flex-col gap-8">
 
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}
           className="flex flex-col gap-2"
         >
-          <p className="text-xs uppercase tracking-widest text-indigo-400/60">RBP Companion Study</p>
-          <h1 className="text-2xl font-semibold text-white/90">Before We Begin</h1>
-          <p className="text-stone-500 text-sm italic leading-relaxed">
+          <p className="text-xs uppercase tracking-widest" style={{ color: '#818cf8' }}>RBP Companion Study</p>
+          <h1 className="text-2xl font-semibold" style={{ color: '#111111' }}>Before We Begin</h1>
+          <p className="text-sm italic leading-relaxed" style={{ color: '#777777' }}>
             Your answers help us understand who experiences RBP and contextualize your responses.
             All fields are confidential.
           </p>
@@ -144,12 +151,13 @@ export default function Screening() {
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Alex"
               className={inputClass}
+              style={inputStyle}
             />
           </Field>
 
           {/* 2. Age */}
           <Field>
-            <FieldLabel>Age</FieldLabel>
+            <FieldLabel>Age <span className="font-normal" style={{ color: '#aaaaaa' }}>(optional)</span></FieldLabel>
             <input
               type="number"
               value={age}
@@ -158,7 +166,7 @@ export default function Screening() {
               min="10"
               max="99"
               className={inputClass}
-              style={{ width: '8rem' }}
+              style={{ ...inputStyle, width: '8rem' }}
             />
           </Field>
 
@@ -216,7 +224,7 @@ export default function Screening() {
           >
             <FieldLabel>
               In your own words, why do you think you delay going to bed?{' '}
-              <span className="text-stone-600 font-normal normal-case">(optional)</span>
+              <span className="font-normal normal-case" style={{ color: '#aaaaaa' }}>(optional)</span>
             </FieldLabel>
             <textarea
               value={rbpReason}
@@ -224,6 +232,7 @@ export default function Screening() {
               placeholder="e.g. I feel like the day belongs to everyone else, and late night is the only time that's mine..."
               rows={4}
               className={`${inputClass} resize-none`}
+              style={inputStyle}
             />
           </motion.div>
 
@@ -232,11 +241,16 @@ export default function Screening() {
         {/* CTA */}
         <motion.button
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+          whileHover={canProceed ? { scale: 1.02 } : {}}
+          whileTap={canProceed ? { scale: 0.98 } : {}}
           onClick={handleSubmit}
-          className="w-full py-4 rounded-full text-sm tracking-widest uppercase font-medium transition-all cursor-pointer"
-          style={{ background: '#818cf833', border: '1px solid #818cf866', color: '#a5b4fc' }}
+          disabled={!canProceed}
+          className="w-full py-4 rounded-full text-sm tracking-widest uppercase font-medium transition-all cursor-pointer disabled:cursor-not-allowed"
+          style={
+            canProceed
+              ? { background: '#818cf833', border: '1px solid #818cf866', color: '#5b6ef8' }
+              : { background: '#f5f5f5', border: '1px solid #dddddd', color: '#bbbbbb' }
+          }
         >
           Start Exploring →
         </motion.button>

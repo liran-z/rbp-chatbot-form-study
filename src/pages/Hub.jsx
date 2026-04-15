@@ -4,7 +4,15 @@ import { useStudy } from '../context/StudyContext';
 import { simulations } from '../data/simulations';
 import StarField from '../components/StarField';
 
-function SimulationCard({ simulation, visited, onClick }) {
+const CARD_EXAMPLES = {
+  voice:    'e.g. a calming voice, no physical form needed',
+  luna:     'e.g. any cute animal you love — a cat, rabbit, dog...',
+  bloom:    'e.g. any plant form — a flower, succulent, tree...',
+  pebble:   'e.g. any everyday object — a lamp, pebble, clock...',
+  humanoid: 'e.g. a human-like robot, the design can vary widely',
+};
+
+function SimulationCard({ simulation, visited, onClick, example }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -42,6 +50,9 @@ function SimulationCard({ simulation, visited, onClick }) {
       <div className="flex flex-col gap-1">
         <h2 className="text-lg font-semibold text-white/90">{simulation.name}</h2>
         <p className="text-sm text-white/45">{simulation.tagline}</p>
+        {example && (
+          <p className="text-xs italic mt-1" style={{ color: '#888888' }}>{example}</p>
+        )}
       </div>
 
       <div className="mt-auto flex items-center gap-1 text-xs" style={{ color: simulation.accentColor }}>
@@ -121,6 +132,7 @@ export default function Hub() {
               simulation={sim}
               visited={!!visited[sim.id]}
               onClick={() => navigate(`/concept/${sim.id}`)}
+              example={CARD_EXAMPLES[sim.id]}
             />
           </motion.div>
         ))}
