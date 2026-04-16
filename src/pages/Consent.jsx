@@ -31,7 +31,7 @@ export default function Consent() {
           className="text-2xl font-bold leading-snug"
           style={{ color: '#111111' }}
         >
-          RBP Companion Study — Participant Information
+          About This Study
         </motion.h1>
 
         {/* Body content */}
@@ -40,31 +40,26 @@ export default function Consent() {
           className="flex flex-col gap-6"
         >
           <p className="text-sm leading-relaxed" style={{ color: '#333333' }}>
-            This study is part of a larger Master's design project at the University of Tokyo (Graduate School of
-            Interdisciplinary Information Studies), conducted by Liran Zhang under the supervision of Professor Miles
-            Pennington. The overarching project investigates how design interventions can support people experiencing
-            Revenge Bedtime Procrastination (RBP) — a pattern where people deliberately delay sleep to reclaim personal
-            time after a day that felt controlled or demanding.
-          </p>
-
-          <p className="text-sm leading-relaxed" style={{ color: '#333333' }}>
-            This particular interaction is one component of that project. Here, you will experience a voice-based AI
-            chatbot in 5 forms, and share which feels most natural and supportive as a nightly companion in helping you
-            manage revenge bedtime procrastination.
+            This study is part of a Master's design research project conducted{' '}
+            <strong>by Liran Zhang at the University of Tokyo, DLX Design Lab.</strong>{' '}
+            It explores how AI companions can support people who experience{' '}
+            <strong>Revenge Bedtime Procrastination (RBP) — the deliberate delay of sleep to compensate for a perceived lack of autonomy during the day.</strong>
           </p>
 
           <Section heading="What will you do?">
             <p>
-              You will explore 5 possible physical forms the chatbot might take. For each, a short scripted conversation
-              is provided to help you imagine how interacting with it might feel at night. After each, you'll share your
-              reactions. The whole experience takes approximately 10–15 minutes.
+              In this session, you will explore 5 different physical forms an AI sleep companion could take. For each
+              form, you will first see some examples of what it might look like, followed by a short scripted
+              conversation to help you imagine interacting with it at night. Afterwards, you'll share your reactions.
+              The whole experience takes approximately <strong>10–15 minutes.</strong>
             </p>
           </Section>
 
           <Section heading="How will your data be used?">
             <p>
-              Your responses will be used solely for academic research purposes. Data will be anonymized and reported in
-              aggregate in a Master's thesis. No personal identifying information will be shared publicly.
+              <strong>Your responses will be used solely for academic research purposes.</strong> All data will be
+              anonymized and reported in aggregate in a Master's thesis. No personal identifying information will be
+              shared publicly.
             </p>
           </Section>
 
